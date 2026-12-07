@@ -98,6 +98,25 @@
         ''}";
       };
     };
+
+    # Clear regenerable build caches when the root disk passes 80%
+    disk-guard = {
+      description = "Clear build caches when disk is nearly full";
+      serviceConfig = {
+        Type = "oneshot";
+        User = "yeehaa";
+        ExecStart = "${pkgs.writeShellScript "disk-guard" ''
+          USAGE=$(${pkgs.coreutils}/bin/df / | ${pkgs.gawk}/bin/awk 'NR==2 {print int($5)}')
+          [ "$USAGE" -le 80 ] && exit 0
+
+          echo "Root disk at $USAGE%, clearing turbo and bun caches"
+          ${pkgs.findutils}/bin/find "$HOME/Documents" -maxdepth 4 -type d -path '*/.turbo/cache' -prune \
+            -exec ${pkgs.coreutils}/bin/rm -rf {} +
+          ${pkgs.coreutils}/bin/rm -rf "$HOME/.bun/install/cache"
+          ${pkgs.coreutils}/bin/df -h /
+        ''}";
+      };
+    };
   };
 
   # Timers for the services
@@ -125,6 +144,15 @@
       wantedBy = [ "timers.target" ];
       timerConfig = {
         OnCalendar = "*-*-* 00,06,12,18:00:00";
+        Persistent = true;
+      };
+    };
+
+    disk-guard = {
+      description = "Check disk usage hourly";
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnCalendar = "hourly";
         Persistent = true;
       };
     };

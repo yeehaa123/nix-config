@@ -30,7 +30,10 @@
           plugin = none-ls-nvim;
           config = toLuaFile ./nvim/plugin/none-ls.lua;
         }
-        lualine-nvim
+        {
+          plugin = lualine-nvim;
+          config = toLuaFile ./nvim/plugin/lualine.lua;
+        }
         plenary-nvim
         nvim-web-devicons
         gen-nvim
@@ -80,6 +83,7 @@
         telescope-file-browser-nvim
         telescope-symbols-nvim
         telescope-github-nvim
+        telescope-ui-select-nvim
 
         {
           plugin = telescope-nvim;
@@ -98,6 +102,29 @@
           '';
         }
         vim-nix
+
+        # Keeps a folder per brain in step with it. It runs `brain vault`,
+        # from `bun add -g @rizom/brain`. Add a brain as another vault.
+        {
+          plugin = pkgs.vimUtils.buildVimPlugin {
+            pname = "rizom-brain.nvim";
+            version = "0.7.0";
+            src = pkgs.fetchFromGitHub {
+              owner = "rizom-ai";
+              repo = "rizom-brain.nvim";
+              rev = "v0.7.0";
+              hash = "sha256-tBCESl7uGDBL73qf/c/Y1ljgj1gRz88p9ofxqAv12BI=";
+            };
+          };
+          config = toLua ''
+            require("rizom-brain").setup({
+              vaults = {
+                { folder = "~/brains/yeehaa", address = "yeehaa.io" },
+              },
+              cmd = { vim.fn.expand("~/.bun/bin/brain") },
+            })
+          '';
+        }
       ];
 
       extraLuaConfig = ''

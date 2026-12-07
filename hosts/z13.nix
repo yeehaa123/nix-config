@@ -1,6 +1,8 @@
 { config, pkgs, lib, ... }:
 
 {
+  imports = [ ../remote.nix ];
+
   # Z13-specific overrides
   networking.hostName = "z13";
 
@@ -9,8 +11,10 @@
 
   services.udev.extraRules = ''
     # Rebind keyboard cover touchpad from hid_asus to hid-multitouch for proper scrolling
-    ACTION=="add", SUBSYSTEM=="hid", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1a30", \
-      DRIVERS=="asus", \
+    # Matches on "bind" (the driver is not yet attached on "add"); g0004 selects only the
+    # multitouch interface, leaving the keyboard interfaces on hid_asus.
+    ACTION=="bind", SUBSYSTEM=="hid", DRIVER=="asus", \
+      ENV{MODALIAS}=="hid:b0003g0004v00000B05p00001A30", \
       RUN+="${pkgs.bash}/bin/bash -c 'echo $kernel > /sys/bus/hid/drivers/asus/unbind 2>/dev/null; echo $kernel > /sys/bus/hid/drivers/hid-multitouch/bind 2>/dev/null'"
   '';
 

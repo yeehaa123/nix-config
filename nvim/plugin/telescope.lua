@@ -15,4 +15,8 @@ require('telescope').load_extension('fzf')
 require('telescope').load_extension('undo')
 require('telescope').load_extension('projects')
 require('telescope').load_extension('gh')
+-- Every vim.ui.select (such as Rizom Brain's questions) opens in Telescope.
+require('telescope').load_extension('ui-select')
+-- Rizom Brain's pickers: brains, notes, grep, related.
+require('telescope').load_extension('rizom_brain')
 

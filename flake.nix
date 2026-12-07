@@ -74,10 +74,10 @@
               };
             });
             claude-code = final.unstable.claude-code-bin.overrideAttrs (old: {
-              version = "2.1.286";
+              version = "2.1.337";
               src = final.fetchurl {
-                url = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.286/linux-x64/claude";
-                hash = "sha256-/lA/ZcYonVnCPlshrkTwNYP5l90zosv8datPlvuPxz8=";
+                url = "https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/2.1.337/linux-x64/claude";
+                hash = "sha256-4QL1dSAZZXR3oPOfnI7tK6t7+Z5q275L4Q+TmomQ4oI=";
               };
             });
             paper-desktop = final.callPackage ./paper.nix {};

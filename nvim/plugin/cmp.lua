@@ -28,5 +28,7 @@ cmp.setup {
   },
   sources = {
       { name = 'nvim_lsp' },
+      -- Links to your brain's entries after [[.
+      { name = 'rizom_brain' },
   },
 }
