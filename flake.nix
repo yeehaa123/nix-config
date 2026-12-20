@@ -60,17 +60,17 @@
           overlay-unstable
           overlay-waybar
           (final: prev: {
-            # Bun 1.4 is not in nixpkgs yet — unstable is still on 1.3.13 —
-            # and the brains repo now requires >= 1.4.0 for `Bun.Image`.
+            # Bun 1.5 is not in nixpkgs yet — unstable is still on 1.4.5 —
+            # and the brains repo pins bun@1.5.0 (its StyleX CSS needs it).
             # Overridden here rather than installed from bun.com so it keeps
             # flowing through bun-wrapped, which injects LD_LIBRARY_PATH so
             # prebuilt native modules can dlopen libstdc++. Drop this whole
-            # override once unstable ships 1.4.
+            # override once unstable ships 1.5.
             bun = final.unstable.bun.overrideAttrs (old: {
-              version = "1.4.0";
+              version = "1.5.0";
               src = final.fetchurl {
-                url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.0/bun-linux-x64.zip";
-                hash = "sha256-LQP7X7g6yLVnrKCigbLOGhoZ1Ij1bClo2Iw/Jekv5FI=";
+                url = "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64.zip";
+                hash = "sha256-qIJw1DASw90L9B8Zd691OFHDg7F5yImuHbqCLENTO44=";
               };
             });
             claude-code = final.unstable.claude-code-bin.overrideAttrs (old: {
